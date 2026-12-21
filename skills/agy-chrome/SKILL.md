@@ -12,6 +12,7 @@ description: >-
 This provides:
 - **Colored Task Tab Groups** (e.g. pink `💬 域名托管`) for agent-opened tabs.
 - **In-Place Tab Claiming** (`chrome_claim_tab`) to reuse existing logged-in user tabs without moving or closing them.
+- **Active-Tab Pointer Favicon & Cursor Indicator** (`tab-indicator.js`): Controlled tabs display a pointer-arrow favicon badge over a dimmed site icon while active, transition to green (`deliverable`) or amber (`handoff`) dots on unseen background tabs, and automatically restore the clean original favicon when viewed or released.
 - **Chrome's Native Extension Banner** (`“Antigravity”已开始调试此浏览器 [取消]`) while working, automatically detached at turn end by `chrome_session_end` and the plugin's `Stop` hook.
 
 ## MCP Server & CLI Fallback

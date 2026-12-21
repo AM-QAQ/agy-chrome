@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Antigravity",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "116",
   "description": "Control your browser with Google Antigravity — dedicated task tab groups, in-place tab claiming, and native CDP automation.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArQDTdM3tozry6bTPpvkai/Gb8nMSHGgo5+Bru3JevNuCi1OZ1fMCEKoJXfMyjVR14gFmHpYCTMeS6Fuj85WfDDLz8iWez3tzAgUMNVxAjJv0Lb7EWBj4+zk9N6wAxeHFN2XZTAnLO6yoyDj+F4lWc/jGXAu5dHKgnWUcZFqx/PkSVAfu/ADjumlwfkcxajP8jakwtqsBeKPzcDW5XCNJvVqyP9gkViv/UBO8CuTx41Qja88qSbICvzH4JQ5CtBv6Knf3xA7Ud/ONV3BTiYWe79bSn50ge/zeb1Y0h6SyuojdVvvjIKfoVoaJLgfePE7qO6+ompvVn04U/pdbxJucAwIDAQAB",

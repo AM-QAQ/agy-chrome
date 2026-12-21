@@ -77,7 +77,7 @@ agy-chrome/
 ├── skills/
 │   ├── agy-chrome/              # Core workflow skill, references & doctor.mjs
 │   └── agy-chrome-debugging/    # Console, Network, DOM/CSS & viewport debugging skill
-├── extension/                   # Chrome MV3 unpacked extension ("Antigravity")
+├── extension/                   # Chrome MV3 unpacked extension ("Antigravity": background, cdp-engine, tab-indicator)
 ├── server/                      # Zero-dependency MCP server, BridgeHub & Native Host
 ├── scripts/                     # Cross-platform installers, icon generator & Stop hook
 └── tests/                       # End-to-end MCP <-> Native Host <-> Hook test suite

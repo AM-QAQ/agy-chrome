@@ -77,7 +77,7 @@ agy-chrome/
 ├── skills/
 │   ├── agy-chrome/              # 核心浏览器自动化 Skill、分层手册与 doctor.mjs
 │   └── agy-chrome-debugging/    # 前端 Console/Network/DOM/响应式视口联调 Skill
-├── extension/                   # Chrome MV3 扩展源码 ("Antigravity")
+├── extension/                   # Chrome MV3 扩展源码 ("Antigravity"：含 background / cdp-engine / tab-indicator)
 ├── server/                      # 零依赖 MCP 服务端、BridgeHub 与 Native Host
 ├── scripts/                     # 跨平台安装卸载脚本、图标生成与 Stop 钩子脚本
 └── tests/                       # MCP <-> Native Host <-> Stop 钩子端到端测试集

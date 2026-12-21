@@ -620,7 +620,7 @@ rl.on('line', async (line) => {
         capabilities: { tools: {} },
         serverInfo: {
           name: 'agy-chrome',
-          version: '1.0.0'
+          version: '1.1.0'
         }
       }
     });

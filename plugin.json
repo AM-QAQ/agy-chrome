@@ -1,0 +1,18 @@
+{
+  "name": "agy-chrome",
+  "displayName": "Antigravity Chrome",
+  "version": "1.0.0",
+  "description": "Control your host Google Chrome with colored task Tab Groups, in-place tab claiming, logged-in session reuse, and automatic native debugging banner cleanup — powered by the Antigravity Chrome extension and Native Messaging.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "AM-QAQ",
+    "url": "https://github.com/AM-QAQ"
+  },
+  "homepage": "https://github.com/AM-QAQ/agy-chrome",
+  "repository": "https://github.com/AM-QAQ/agy-chrome",
+  "suggestedPrompts": [
+    "List my open Chrome tabs and summarize the active page",
+    "Open localhost:3000 in a task tab group and inspect console or network errors",
+    "Run agy-chrome doctor to verify Chrome extension and Native Messaging connectivity"
+  ]
+}

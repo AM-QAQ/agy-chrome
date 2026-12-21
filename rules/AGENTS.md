@@ -1,0 +1,12 @@
+# Host Chrome Automation Rules (`agy-chrome`)
+
+- **Default to Host Chrome (`agy-chrome`)**: For any task involving opening web pages, interacting with websites or logged-in sessions, inspecting live web apps, filling forms, capturing snapshots/screenshots, or debugging frontend pages in the user's browser, **use `agy-chrome` (`agy-chrome_chrome` MCP server tools)** instead of delegating to the built-in `browser` subagent or `chrome-devtools-mcp`.
+- **When to Use Built-in Browser**: Only use the built-in sandboxed `browser` subagent if the user explicitly types `/browser` or explicitly asks for the built-in/isolated browser.
+- **Load Companion Skills**:
+  - Read the **`agy-chrome`** skill before executing multi-step browser interactions, claiming existing tabs, handling login/CAPTCHA handoffs, or troubleshooting extension/Native Messaging connectivity.
+  - Read the **`agy-chrome-debugging`** skill when diagnosing frontend console errors, failed network/API requests, layout issues, or responsive viewports.
+- **Mandatory Session & Tab Workflow**:
+  1. **Name Every Session First**: Call `chrome_session_start` at the start of every browser task with a concise 2–6 word task `title` and task-relevant emoji `prefix` (e.g. `title: "域名托管"`, `prefix: "💬"`, default `color: "pink"`). Keep `bringToFront: false` unless the user asked to open/show a page in front of them.
+  2. **Claim User Tabs In-Place vs Group New Tabs**: To inspect or act on a page the user already has open, call `chrome_list_tabs` then `chrome_claim_tab` (`moveToGroup: false`) so the user's tab stays in place. Use `chrome_open_tab` for new pages so they automatically enter the session's colored Tab Group (`retention: "temporary"` for intermediate search/lookup tabs; `"deliverable"` for requested outputs; `"handoff"` when waiting for user login/approval).
+  3. **AX Snapshot First**: Prefer `chrome_snapshot` and `[ref]`-indexed `chrome_click` / `chrome_fill` / `chrome_type_and_key` over coordinate clicks or screenshots. Never re-navigate to the exact same URL unless intentionally reloading.
+  4. **Respect User Interruption & Turn Cleanup**: If a tool reports that browser control was stopped in the extension (user clicked **「取消」** on **`“Antigravity”已开始调试此浏览器 [取消]`**), stop immediately, tell the user naturally without raw error jargon, and ask before resuming. At the end of browser work (or automatically via the plugin `Stop` hook), `chrome_session_end` detaches the debugging banner cleanly.

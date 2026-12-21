@@ -1,0 +1,37 @@
+{
+  "name": "agy-chrome",
+  "version": "1.0.0",
+  "description": "Host Google Chrome automation plugin for Google Antigravity — colored task Tab Groups, in-place tab claiming, pure extension CDP engine, Native Messaging, and automatic turn-end banner cleanup.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "AM-QAQ",
+  "homepage": "https://github.com/AM-QAQ/agy-chrome#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AM-QAQ/agy-chrome.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AM-QAQ/agy-chrome/issues"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "chrome",
+    "mcp",
+    "browser-automation",
+    "cdp",
+    "native-messaging",
+    "tab-groups"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "mcp": "node ./server/mcp-server.mjs",
+    "native-host": "node ./server/native-host.mjs",
+    "doctor": "node ./skills/agy-chrome/scripts/doctor.mjs",
+    "stop-hook": "node ./scripts/stop-hook.mjs",
+    "test": "node --test ./tests/e2e-protocol.test.mjs"
+  }
+}

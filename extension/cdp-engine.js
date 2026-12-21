@@ -103,10 +103,12 @@ export function isDebuggableUrl(url) {
 }
 
 export class CdpEngine {
-  constructor({ onUserCancel } = {}) {
+  constructor({ onUserCancel, onTabAttached, onCursorAction } = {}) {
     /** @type {Map<number, { attached: boolean, refs: Map<number, any>, lastSnapshotText: string, consoleLogs: any[], networkLogs: Map<string, any> }>} */
     this.tabs = new Map();
     this.onUserCancel = onUserCancel || (() => {});
+    this.onTabAttached = onTabAttached || (() => {});
+    this.onCursorAction = onCursorAction || (() => {});
 
     chrome.debugger.onEvent.addListener((source, method, params) => {
       if (!source || typeof source.tabId !== 'number') return;
@@ -258,6 +260,7 @@ export class CdpEngine {
 
     const st = this.#getOrCreateTabState(tabId);
     if (st.attached) {
+      this.onTabAttached(tabId);
       return st;
     }
 
@@ -291,6 +294,7 @@ export class CdpEngine {
       chrome.debugger.sendCommand({ tabId }, 'Log.enable', {})
     ]);
 
+    this.onTabAttached(tabId);
     return st;
   }
 
@@ -617,6 +621,7 @@ export class CdpEngine {
     }
 
     if (point) {
+      this.onCursorAction(tabId, { x: point.x, y: point.y, pulse: true });
       const buttonCode = button === 'right' ? 'right' : button === 'middle' ? 'middle' : 'left';
       const buttonsBit = buttonCode === 'right' ? 2 : buttonCode === 'middle' ? 4 : 1;
 
@@ -681,7 +686,10 @@ export class CdpEngine {
     } = params;
 
     const backendNodeId = await this.resolveTargetBackendNodeId(tabId, { ref, selector });
-    await this.send(tabId, 'DOM.scrollIntoViewIfNeeded', { backendNodeId }).catch(() => {});
+    const fillCenter = await this.#getElementCenter(tabId, backendNodeId);
+    if (fillCenter) {
+      this.onCursorAction(tabId, { x: fillCenter.x, y: fillCenter.y, pulse: false });
+    }
     const { object } = await this.send(tabId, 'DOM.resolveNode', { backendNodeId });
     if (!object?.objectId) {
       throw new Error('Target element could not be resolved in DOM.');

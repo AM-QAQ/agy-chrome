@@ -17,6 +17,7 @@ Instead of triggering Chrome's permanent *"Chrome is being controlled by automat
 
 - **Colored Task Tab Groups**: Automatically organizes agent-opened pages into named, color-coded Chrome Tab Groups (e.g., pink `💬 Domain Setup`, cyan `🛠️ Frontend Debug`), keeping your personal tabs tidy.
 - **In-Place Tab Claiming**: Takes control of existing logged-in user tabs in-place (`chrome_claim_tab`) with fail-closed URL/title verification — never moving or closing user tabs at turn end.
+- **Active-Tab Pointer Badge & Cursor Overlay**: Dynamically swaps controlled tab favicons to a high-contrast pointer arrow over a dimmed site icon while working, shows completion (`#22c55e`) or handoff (`#facc15`) status dots on unseen background tabs, renders a smooth in-page AI cursor pulse, and restores original favicons cleanly when done.
 - **Native Debugging Banner & Auto-Cleanup**: Displays Chrome's native `"Antigravity" started debugging this browser [Cancel]` infobar only during active work, and automatically detaches at turn end via the `Stop` hook (clicking **Cancel** immediately halts agent control).
 - **Multi-Agent Coexistence**: Per-tab debugger locking allows `agy-chrome` to run alongside other extension-based agents (such as Codex `ChatGPT`) on separate tabs without conflict.
 - **Token-Efficient AX Engine**: Built-in Accessibility (AX) tree snapshots with numeric `[ref]` targeting, React/Vue-compatible form filling, trusted input dispatch, screenshots, JS evaluation, and Console/Network ring buffers.

@@ -1,4 +1,5 @@
 import { CdpEngine, isDebuggableUrl } from './cdp-engine.js';
+import { TabIndicatorManager } from './tab-indicator.js';
 
 const NATIVE_HOST_NAME = 'com.antigravity.chrome';
 const FALLBACK_WS_URL = 'ws://127.0.0.1:38472/ws';
@@ -24,9 +25,18 @@ let wsClient = null;
 let keepaliveInterval = null;
 let reconnectTimer = null;
 
+const indicators = new TabIndicatorManager();
+
 const cdp = new CdpEngine({
+  onTabAttached: (tabId) => {
+    indicators.markTabActive(tabId).catch(() => {});
+  },
+  onCursorAction: (tabId, coords) => {
+    indicators.showCursorAt(tabId, coords).catch(() => {});
+  },
   onUserCancel: (tabId) => {
     interruptedByUserAt = Date.now();
+    indicators.releaseAll(() => null).catch(() => {});
     saveSessionMeta();
     sendUpstream({
       type: 'event',
@@ -393,7 +403,11 @@ async function handleRpc(method, params = {}) {
       }
     }
 
-    // Release claimed user tabs (never close them)
+    // Release claimed user tabs (never close them) and transition/restore tab favicons & cursor overlays
+    await indicators.releaseAll((tid) => {
+      if (session.claimedTabs.has(tid)) return null;
+      return session.createdTabs.get(tid) || null;
+    });
     session.claimedTabs.clear();
 
     let detachedTabs = [];
@@ -636,9 +650,10 @@ async function handleRpc(method, params = {}) {
     if (!['deliverable', 'handoff', 'temporary'].includes(retention)) {
       throw new Error('retention must be "deliverable", "handoff", or "temporary".');
     }
-    if (!session.claimedTabs.has(tabId)) {
-      session.createdTabs.set(tabId, retention);
+    if (session.claimedTabs.has(tabId)) {
+      throw new Error('Cannot mark retention on a user-claimed tab.');
     }
+    session.createdTabs.set(tabId, retention);
     await saveSessionMeta();
     return { ok: true, tabId, retention };
   }
@@ -943,11 +958,13 @@ function ensureConnected() {
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.alarms.create(ALARM_NAME, { periodInMinutes: 0.5 });
+  indicators.repairOrphanedBadgesOnStartup().catch(() => {});
   ensureConnected();
 });
 
 chrome.runtime.onStartup.addListener(() => {
   chrome.alarms.create(ALARM_NAME, { periodInMinutes: 0.5 });
+  indicators.repairOrphanedBadgesOnStartup().catch(() => {});
   ensureConnected();
 });
 

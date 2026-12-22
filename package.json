@@ -1,6 +1,6 @@
 {
   "name": "agy-chrome",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Host Google Chrome automation plugin for Google Antigravity — colored task Tab Groups, in-place tab claiming, pure extension CDP engine, Native Messaging, and automatic turn-end banner cleanup.",
   "type": "module",
   "private": false,

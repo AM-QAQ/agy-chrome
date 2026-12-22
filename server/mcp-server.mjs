@@ -589,7 +589,7 @@ if (cliArgs[0] === '--cli') {
 // Standard MCP Stdio Mode
 // ---------------------------------------------------------------------------
 const hub = new BridgeHub();
-await hub.tryBecomeLeader();
+const hubInitPromise = hub.tryBecomeLeader();
 
 function sendMcp(payload) {
   process.stdout.write(JSON.stringify(payload) + '\n');
@@ -620,14 +620,14 @@ rl.on('line', async (line) => {
         capabilities: { tools: {} },
         serverInfo: {
           name: 'agy-chrome',
-          version: '1.1.0'
+          version: '1.1.1'
         }
       }
     });
     return;
   }
 
-  if (msg.method === 'notifications/initialized') {
+  if (msg.method === 'notifications/initialized' || msg.method?.startsWith('notifications/')) {
     return;
   }
 
@@ -645,7 +645,23 @@ rl.on('line', async (line) => {
     return;
   }
 
+  if (msg.method === 'resources/list') {
+    sendMcp({ jsonrpc: '2.0', id: msg.id, result: { resources: [] } });
+    return;
+  }
+
+  if (msg.method === 'resources/templates/list') {
+    sendMcp({ jsonrpc: '2.0', id: msg.id, result: { resourceTemplates: [] } });
+    return;
+  }
+
+  if (msg.method === 'prompts/list') {
+    sendMcp({ jsonrpc: '2.0', id: msg.id, result: { prompts: [] } });
+    return;
+  }
+
   if (msg.method === 'tools/call') {
+    await hubInitPromise;
     const toolName = msg.params?.name;
     const toolArgs = msg.params?.arguments || {};
 
@@ -713,7 +729,19 @@ rl.on('line', async (line) => {
           ]
         }
       });
+      return;
     }
+  }
+
+  if (msg.id !== undefined) {
+    sendMcp({
+      jsonrpc: '2.0',
+      id: msg.id,
+      error: {
+        code: -32601,
+        message: `Method not found: ${msg.method}`
+      }
+    });
   }
 });
 

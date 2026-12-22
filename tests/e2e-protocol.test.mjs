@@ -110,6 +110,12 @@ test('1. MCP Leader -> Native Host Relay -> Interaction -> Stop Hook & Idle Fast
     const pingRes = await mcp.call(2, 'ping');
     assert.deepEqual(pingRes.result, {});
 
+    const resList = await mcp.call(201, 'resources/list');
+    assert.deepEqual(resList.result, { resources: [] });
+
+    const unknownMethod = await mcp.call(202, 'custom/nonexistent');
+    assert.equal(unknownMethod.error.code, -32601);
+
     const toolsRes = await mcp.call(3, 'tools/list');
     assert.equal(toolsRes.result.tools.length, 20);
     for (const tool of toolsRes.result.tools) {
